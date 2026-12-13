@@ -41,6 +41,13 @@ body {
     margin-bottom: 48px;
 }
 
+.seals img {
+    width: 46%;
+    max-width: 330px;
+    height: auto;
+    object-fit: contain;
+}
+
 /* HEADLINE */
 
 .headline {
@@ -53,6 +60,7 @@ body {
 .headline-small {
     display: block;
     font-size: clamp(22px, 6vw, 46px);
+    font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.8px;
     white-space: nowrap;
@@ -64,11 +72,12 @@ body {
     display: block;
     color: #f21b08;
     font-size: clamp(76px, 20vw, 155px);
+    font-weight: 900;
     line-height: 1;
     letter-spacing: -4px;
 
     transform-origin: center;
-    animation: seized-intro 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: seized-intro 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* DESCRIPTION */
@@ -77,14 +86,14 @@ body {
     max-width: 650px;
     margin: 30px auto 55px;
     text-align: center;
-    font-size: clamp(16px, 4.1vw, 22px);
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: -0.35px;
+    font-size: clamp(15px, 3.8vw, 19px);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.25px;
 }
 
 .description strong {
-    font-weight: 800;
+    font-weight: 700;
 }
 
 /* INFORMATION BOX */
@@ -98,10 +107,10 @@ body {
     background: #112746;
     border-radius: 17px;
 
-    font-size: clamp(16px, 4.1vw, 21px);
-    font-weight: 600;
-    line-height: 1.55;
-    letter-spacing: -0.3px;
+    font-size: clamp(15px, 3.8vw, 18px);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: -0.2px;
 }
 
 .info-icon {
@@ -139,27 +148,18 @@ body {
     border: 3px solid #ec008c;
 }
 
-/* SEALS IMAGES */
-
-.seals img {
-    width: 46%;
-    max-width: 330px;
-    height: auto;
-    object-fit: contain;
-}
-
 /* ANIMATIONS */
 
-/* SEIZED: Large to normal size */
+/* SEIZED: Dramatic zoom into final size */
 
 @keyframes seized-intro {
     0% {
         opacity: 0;
-        transform: scale(1.65);
-        filter: blur(8px);
+        transform: scale(2.5);
+        filter: blur(14px);
     }
 
-    20% {
+    15% {
         opacity: 1;
         filter: blur(0);
     }
@@ -171,7 +171,7 @@ body {
     }
 }
 
-/* Other elements: Fade in */
+/* Rest of page: Pure fade-in */
 
 .seals,
 .headline-small,
@@ -179,18 +179,16 @@ body {
 .info-box,
 .sponsor {
     opacity: 0;
-    animation: content-fade-in 0.9s ease-out 0.85s forwards;
+    animation: content-fade-in 1s ease-out 1s forwards;
 }
 
 @keyframes content-fade-in {
     from {
         opacity: 0;
-        transform: translateY(12px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
@@ -223,16 +221,16 @@ body {
     .description {
         margin-top: 29px;
         margin-bottom: 55px;
-        font-size: 16px;
-        line-height: 1.4;
+        font-size: 15px;
+        line-height: 1.55;
     }
 
     .info-box {
         padding: 30px 35px;
         gap: 27px;
         border-radius: 16px;
-        font-size: 16px;
-        line-height: 1.55;
+        font-size: 15px;
+        line-height: 1.6;
     }
 
     .info-icon {
