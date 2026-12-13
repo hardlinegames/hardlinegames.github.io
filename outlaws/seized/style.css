@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -40,13 +41,6 @@ body {
     margin-bottom: 48px;
 }
 
-.seals img {
-    width: 46%;
-    max-width: 330px;
-    height: auto;
-    object-fit: contain;
-}
-
 /* HEADLINE */
 
 .headline {
@@ -54,22 +48,27 @@ body {
     margin: 0;
 }
 
+/* THIS WEBSITE HAS BEEN */
+
 .headline-small {
     display: block;
     font-size: clamp(22px, 6vw, 46px);
-    /*font-weight: 800;*/
     line-height: 1.2;
     letter-spacing: -0.8px;
     white-space: nowrap;
 }
 
+/* SEIZED */
+
 .headline-large {
     display: block;
     color: #f21b08;
     font-size: clamp(76px, 20vw, 155px);
-    /*font-weight: 900;*/
     line-height: 1;
     letter-spacing: -4px;
+
+    transform-origin: center;
+    animation: seized-intro 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* DESCRIPTION */
@@ -138,6 +137,61 @@ body {
     width: 100%;
     height: auto;
     border: 3px solid #ec008c;
+}
+
+/* SEALS IMAGES */
+
+.seals img {
+    width: 46%;
+    max-width: 330px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ANIMATIONS */
+
+/* SEIZED: Large to normal size */
+
+@keyframes seized-intro {
+    0% {
+        opacity: 0;
+        transform: scale(1.65);
+        filter: blur(8px);
+    }
+
+    20% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Other elements: Fade in */
+
+.seals,
+.headline-small,
+.description,
+.info-box,
+.sponsor {
+    opacity: 0;
+    animation: content-fade-in 0.9s ease-out 0.85s forwards;
+}
+
+@keyframes content-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* MOBILE */
@@ -224,5 +278,21 @@ body {
     .sponsor-title {
         font-size: 12px;
         letter-spacing: 2.5px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .headline-large,
+    .seals,
+    .headline-small,
+    .description,
+    .info-box,
+    .sponsor {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        filter: none;
     }
 }
