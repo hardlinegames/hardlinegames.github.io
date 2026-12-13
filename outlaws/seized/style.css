@@ -72,7 +72,7 @@ body {
     display: block;
     color: #f21b08;
     font-size: clamp(76px, 20vw, 155px);
-    font-weight: 900;
+    /*font-weight: bold;*/
     line-height: 1;
     letter-spacing: -4px;
 
@@ -86,7 +86,7 @@ body {
     max-width: 650px;
     margin: 30px auto 55px;
     text-align: center;
-    font-size: clamp(15px, 3.8vw, 19px);
+    font-size: clamp(7px, 3vw, 15px);
     font-weight: 400;
     line-height: 1.55;
     letter-spacing: -0.25px;
@@ -101,22 +101,22 @@ body {
 .info-box {
     display: flex;
     align-items: flex-start;
-    gap: 27px;
+    gap: 18px;
 
-    padding: 32px 36px;
+    padding: 16px 18px;
     background: #112746;
     border-radius: 17px;
 
-    font-size: clamp(15px, 3.8vw, 18px);
+    font-size: clamp(7px, 3vw, 15px);
     font-weight: 400;
     line-height: 1.6;
     letter-spacing: -0.2px;
 }
 
 .info-icon {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
     margin-top: 3px;
     color: #ffb900;
 }
