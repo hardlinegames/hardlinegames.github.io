@@ -7,4 +7,4 @@ Heavily inspired by GTA VI
 - [ ] Blackmail
 - [x] Animal cruelty
 - [ ] IP Logging
-- [ ] act of revenge
+- [x] Act of Revenge
