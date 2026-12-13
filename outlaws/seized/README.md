@@ -5,5 +5,6 @@ Heavily inspired by GTA VI
 - [x] Organ Trafficking
 - [ ] Corpse Trafficking
 - [ ] Blackmail
-- [ ] Animal cruelty
+- [x] Animal cruelty
 - [ ] IP Logging
+- [ ] act of revenge
