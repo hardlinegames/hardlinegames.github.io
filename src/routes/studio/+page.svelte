@@ -12,7 +12,7 @@
 		<h1>We publish.<br />We build.</h1>
 		<p>
 			Hardline Games is a game development publisher. We publish games, and we also develop them
-			hemselves through our own teams — a model close to Rockstar Games.
+			ourselves through our own teams — a model close to Rockstar Games.
 		</p>
 	</div>
 </section>
