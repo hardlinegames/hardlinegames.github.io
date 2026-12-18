@@ -26,12 +26,15 @@ src/
   lib/
     news.js                    Loads and parses the Markdown news posts
     games.js                   Game and product data
-    components/                Nav, Footer, Logo, NewsCard, GameArt
+    download.js                GitHub API helpers for the Donote download panel
+    components/                Nav, Footer, Logo, NewsCard, GameArt, HeroSlider, DownloadPanel, FilterBar
   routes/
-    +page.svelte               Home
-    news/                      News list and /news/[slug] article pages
-    games/                     Games list and /games/[slug] detail pages
+    +page.svelte               Home (hero slider, news, games, features, install guide, studio)
+    news/                      News list with category filter and /news/[slug] article pages
+    games/                     Games list with status filter and /games/[slug] detail pages
+    download/                  Download page with the GitHub API download panel and install guide
     studio/                    About Hardline Games and Hardline Central
+    support/                   Help topics and FAQ for Donote
 static/
   images/                      Hero and game images
   favicon.png                  Site icon
@@ -88,6 +91,20 @@ Edit the `games` array in `src/lib/games.js`. Each entry has a slug (URL), title
 status, tagline, excerpt, description paragraphs, image, facts and an optional link.
 If `image` is empty, the site draws a branded typographic card instead.
 
+## Download panel
+
+The download page (`/download/`) loads the latest Donote release in the browser from the
+public GitHub API (`repos/hardlinegames/donote/releases/latest`). The site is static, so no
+server is needed. The panel detects the operating system, lets the visitor switch between
+macOS Apple Silicon and Intel and between `.dmg` and `.zip`, and remembers the answer for
+one hour in `sessionStorage` to stay below the unauthenticated GitHub rate limit of 60
+requests per hour. The repository name and the asset rules live in `src/lib/download.js`.
+
+## Icons
+
+Icons come from `@lucide/svelte`. Import single icons, for example
+`import { Download } from '@lucide/svelte';`, instead of using Unicode arrows or emoji.
+
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`:
@@ -109,3 +126,4 @@ custom domain, set it under **Settings → Pages → Custom domain**.
   (for example `/outlaws/seized/act-of-revenge.html`). `npm run dev` serves them too
   after the first build.
 - Fonts are loaded from Google Fonts in `src/app.html`.
+- Icons are loaded from the `@lucide/svelte` package, not from a CDN.
