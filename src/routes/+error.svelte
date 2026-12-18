@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/state';
+	import { ArrowLeft } from '@lucide/svelte';
 </script>
 
 <svelte:head>
@@ -11,7 +12,7 @@
 		<span class="eyebrow">Error {page.status}</span>
 		<h1>Lost in the void.</h1>
 		<p>This page does not exist, or it moved.</p>
-		<a class="btn btn-primary" href="/">Back to home</a>
+		<a class="btn btn-primary" href="/"><ArrowLeft size={17} /> Back to home</a>
 	</div>
 </section>
 
@@ -24,7 +25,7 @@
 	}
 
 	h1 {
-		font-size: clamp(3rem, 9vw, 7rem);
+		font-size: clamp(3rem, 8vw, 6.5rem);
 		margin: 1rem 0;
 	}
 
