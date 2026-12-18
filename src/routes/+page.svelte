@@ -1,19 +1,65 @@
 <script>
 	import NewsCard from '$lib/components/NewsCard.svelte';
 	import GameArt from '$lib/components/GameArt.svelte';
+	import HeroSlider from '$lib/components/HeroSlider.svelte';
+	import {
+		ArrowRight,
+		Download,
+		FolderOpen,
+		Images,
+		Layers,
+		Settings,
+		Sparkles,
+		WifiOff
+	} from '@lucide/svelte';
 
 	let { data } = $props();
 
 	const featured = $derived(data.posts[0]);
 	const rest = $derived(data.posts.slice(1, 4));
-	const donote = $derived(data.games.find((game) => game.slug === 'donote'));
-	const others = $derived(data.games.filter((game) => game.slug !== 'donote'));
 
-	const tickerItems = [
-		'Donote v6 — out now',
-		'Cosmic Outlaws — in development',
-		'Outlaws: Seized — live',
-		'Hardline Central — developer'
+	const features = [
+		{
+			icon: Layers,
+			title: 'Boards that work like you think',
+			text: 'A free canvas with pan and zoom, a minimap, connections between cards and an inspector. Notes, text blocks and checklists live on the same board.'
+		},
+		{
+			icon: Sparkles,
+			title: 'Idea Finder',
+			text: 'Six game-dev building blocks: genre, world, core mechanic, twist, look and feel, and challenge. Reroll single blocks or all of them and save the ideas you like.'
+		},
+		{
+			icon: Images,
+			title: 'Original quality, always',
+			text: 'Donote copies imported images byte for byte into the media folder. A lightbox with zoom up to 500%, a 1:1 view and a download button is included.'
+		},
+		{
+			icon: WifiOff,
+			title: '100% offline',
+			text: 'No network requests, no cloud, no content feed. Your workspace lives on your Mac, with autosave, undo and redo.'
+		}
+	];
+
+	const steps = [
+		{
+			icon: Download,
+			label: 'Step 1',
+			title: 'Download the app',
+			text: 'Choose Apple Silicon or Intel. Pick the .dmg or the .zip. The download page loads the latest release from GitHub.'
+		},
+		{
+			icon: FolderOpen,
+			label: 'Step 2',
+			title: 'Open Donote',
+			text: 'Open the downloaded .dmg file and start Donote from the mounted disk.'
+		},
+		{
+			icon: Settings,
+			label: 'Step 3',
+			title: 'Allow the first start',
+			text: 'The builds are not notarized. If macOS blocks the app, open System Settings → Privacy & Security and click Open Anyway.'
+		}
 	];
 </script>
 
@@ -25,52 +71,23 @@
 	/>
 </svelte:head>
 
-<section class="hero">
-	<div class="hero-bg" aria-hidden="true"></div>
-	<div class="hero-shade" aria-hidden="true"></div>
-
-	<div class="container hero-inner">
-		<span class="eyebrow">Game development publisher</span>
-		<h1>We publish<br /><span>worlds.</span></h1>
-		<p class="lede">
-			Hardline Games publishes games. Hardline Central, our development team, builds them. From
-			tools for game developers to new universes.
-		</p>
-		<div class="hero-cta">
-			<a class="btn btn-primary" href="/news/">Latest news</a>
-			<a class="btn btn-ghost" href="/games/">Our games</a>
-		</div>
-	</div>
-</section>
-
-<div class="ticker" aria-hidden="true">
-	<div class="ticker-track">
-		{#each [0, 1] as _}
-			<div class="ticker-group">
-				{#each tickerItems as item}
-					<span>{item}</span>
-					<i></i>
-				{/each}
-			</div>
-		{/each}
-	</div>
-</div>
+<HeroSlider />
 
 {#if featured}
-	<section class="section news">
+	<section class="section">
 		<div class="container">
 			<div class="section-head">
 				<div>
 					<span class="eyebrow">Newsroom</span>
 					<h2 class="section-title">Latest news</h2>
 				</div>
-				<a class="section-link" href="/news/">All news <span aria-hidden="true">→</span></a>
+				<a class="section-link" href="/news/">View all news <ArrowRight size={17} /></a>
 			</div>
 
 			<NewsCard post={featured} featured />
 
 			{#if rest.length}
-				<div class="news-grid">
+				<div class="grid-3 news-grid">
 					{#each rest as post}
 						<NewsCard {post} />
 					{/each}
@@ -80,47 +97,28 @@
 	</section>
 {/if}
 
-<section class="section games">
+<section class="section section-soft">
 	<div class="container">
 		<div class="section-head">
 			<div>
 				<span class="eyebrow">Our products</span>
 				<h2 class="section-title">Games &amp; tools</h2>
+				<p>Everything we publish. Some of it is built by Hardline Central, our own development team.</p>
 			</div>
-			<a class="section-link" href="/games/">All games <span aria-hidden="true">→</span></a>
+			<a class="section-link" href="/games/">View all games <ArrowRight size={17} /></a>
 		</div>
 
-		{#if donote}
-			<a class="game-hero" href={`/games/${donote.slug}/`}>
-				<div class="game-hero-art">
-					<GameArt game={donote} />
-				</div>
-				<div class="game-hero-body">
-					<div class="game-tags">
-						<span class="chip">{donote.status}</span>
-						<span class="chip chip-ghost">{donote.studio}</span>
-					</div>
-					<h3>{donote.title}</h3>
-					<p class="tagline">{donote.tagline}</p>
-					<p class="desc">{donote.excerpt}</p>
-					<span class="section-link">Explore {donote.title} <span aria-hidden="true">→</span></span>
-				</div>
-			</a>
-		{/if}
-
-		<div class="games-grid">
-			{#each others as game}
-				<a class="game-card" href={`/games/${game.slug}/`}>
-					<div class="game-card-art">
+		<div class="grid-3">
+			{#each data.games as game}
+				<a class="card game-card" href={`/games/${game.slug}/`}>
+					<div class="game-art">
 						<GameArt {game} />
+						<span class="chip game-status">{game.status}</span>
 					</div>
-					<div class="game-card-body">
-						<div class="game-tags">
-							<span class="chip">{game.status}</span>
-						</div>
+					<div class="game-body">
 						<h3>{game.title}</h3>
 						<p>{game.excerpt}</p>
-						<span class="section-link">View project <span aria-hidden="true">→</span></span>
+						<span class="more">View project <ArrowRight size={16} /></span>
 					</div>
 				</a>
 			{/each}
@@ -128,29 +126,84 @@
 	</div>
 </section>
 
-<section class="section studio">
+<section class="section">
+	<div class="container">
+		<div class="section-head">
+			<div>
+				<span class="eyebrow">Inside Donote</span>
+				<h2 class="section-title">Built for the first idea</h2>
+				<p>
+					Donote is the idea workspace for game developers. Collect ideas, connect them and turn
+					them into something you can build.
+				</p>
+			</div>
+			<a class="section-link" href="/games/donote/">Explore Donote <ArrowRight size={17} /></a>
+		</div>
+
+		<div class="feature-grid">
+			{#each features as feature}
+				{@const Icon = feature.icon}
+				<article class="feature">
+					<span class="feature-icon"><Icon size={22} /></span>
+					<h3>{feature.title}</h3>
+					<p>{feature.text}</p>
+				</article>
+			{/each}
+		</div>
+	</div>
+</section>
+
+<section class="section section-soft">
+	<div class="container">
+		<div class="section-head">
+			<div>
+				<span class="eyebrow">Get started</span>
+				<h2 class="section-title">How to install Donote</h2>
+				<p>Three short steps from the download page to your first board.</p>
+			</div>
+			<a class="btn btn-primary" href="/download/">
+				<Download size={17} />
+				Download Donote
+			</a>
+		</div>
+
+		<div class="steps">
+			{#each steps as step}
+				{@const Icon = step.icon}
+				<article class="step">
+					<span class="step-icon"><Icon size={20} /></span>
+					<span class="step-label">{step.label}</span>
+					<h3>{step.title}</h3>
+					<p>{step.text}</p>
+				</article>
+			{/each}
+		</div>
+	</div>
+</section>
+
+<section class="section">
 	<div class="container studio-grid">
 		<div>
 			<span class="eyebrow">The studio</span>
 			<h2 class="section-title">One publisher.<br />Our own teams.</h2>
 			<p class="studio-copy">
-				Hardline Games is a game development publisher. We publish games, and we also develop
-				them ourselves through our own teams — a model close to Rockstar Games.
+				Hardline Games is a game development publisher. We publish games, and we also develop them
+				ourselves through our own teams.
 			</p>
 			<p class="studio-copy">
-				Hardline Central (formerly intensedgames) is our development team. It builds the games
-				that Hardline Games publishes.
+				Hardline Central (formerly intensedgames) is our development team. It builds the games that
+				Hardline Games publishes, like Donote.
 			</p>
-			<a class="btn btn-ghost" href="/studio/">About the studio</a>
+			<a class="btn btn-ghost" href="/studio/">About the studio <ArrowRight size={16} /></a>
 		</div>
 
 		<div class="team-cards">
-			<div class="team-card">
+			<div class="card team-card">
 				<span class="team-role">Publisher</span>
 				<h3>Hardline Games</h3>
 				<p>Releases, campaigns, the website and the public voice of our games.</p>
 			</div>
-			<div class="team-card accent">
+			<div class="card team-card accent">
 				<span class="team-role">Developer</span>
 				<h3>Hardline Central</h3>
 				<p>Formerly intensedgames. Builds the games and tools we publish, like Donote.</p>
@@ -159,234 +212,184 @@
 	</div>
 </section>
 
+<section class="cta-band">
+	<div class="container cta-inner">
+		<div>
+			<span class="eyebrow">Available now</span>
+			<h2>Your next idea starts here.</h2>
+		</div>
+		<div class="cta-actions">
+			<a class="btn btn-primary btn-lg" href="/download/">
+				<Download size={18} />
+				Download Donote
+			</a>
+			<a class="btn btn-ghost btn-lg" href="/support/">Get support</a>
+		</div>
+	</div>
+</section>
+
 <style>
-	.hero {
-		position: relative;
-		min-height: min(94vh, 900px);
-		display: flex;
-		align-items: flex-end;
-		padding: calc(var(--nav-h) + 4rem) 0 clamp(3.5rem, 8vh, 6rem);
-		overflow: hidden;
-		isolation: isolate;
-	}
-
-	.hero-bg {
-		position: absolute;
-		inset: 0;
-		z-index: -2;
-		background: url('/images/hero.webp') center 35% / cover no-repeat;
-		transform: scale(1.02);
-	}
-
-	.hero-shade {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background:
-			linear-gradient(180deg, rgba(8, 9, 11, 0.72) 0%, rgba(8, 9, 11, 0.18) 32%, rgba(8, 9, 11, 0.72) 72%, var(--bg) 100%),
-			linear-gradient(90deg, rgba(8, 9, 11, 0.82) 0%, rgba(8, 9, 11, 0.25) 55%, rgba(8, 9, 11, 0) 100%);
-	}
-
-	.hero-inner {
-		position: relative;
-	}
-
-	h1 {
-		margin: 1.1rem 0 1.4rem;
-		font-size: clamp(3.6rem, 11vw, 9.5rem);
-		font-weight: 900;
-		line-height: 0.84;
-		letter-spacing: -0.005em;
-	}
-
-	h1 span {
-		color: var(--accent);
-	}
-
-	.lede {
-		max-width: 560px;
-		font-size: clamp(1rem, 1.4vw, 1.18rem);
-		line-height: 1.65;
-		color: #d6d3cc;
-	}
-
-	.hero-cta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.9rem;
-		margin-top: 2.2rem;
-	}
-
-	/* Ticker */
-	.ticker {
-		border-top: 1px solid var(--line);
-		border-bottom: 1px solid var(--line);
-		background: #0a0b0e;
-		overflow: hidden;
-		padding: 0.95rem 0;
-	}
-
-	.ticker-track {
-		display: flex;
-		width: max-content;
-		animation: ticker 32s linear infinite;
-	}
-
-	.ticker-group {
-		display: flex;
-		align-items: center;
-		flex: none;
-	}
-
-	.ticker span {
-		font-family: var(--display);
-		font-weight: 700;
-		font-size: 1.15rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--text);
-		padding: 0 1.6rem;
-		white-space: nowrap;
-	}
-
-	.ticker i {
-		width: 7px;
-		height: 7px;
-		background: var(--accent);
-		transform: rotate(45deg);
-		flex: none;
-	}
-
-	@keyframes ticker {
-		to {
-			transform: translateX(-50%);
-		}
-	}
-
-	/* News */
-	.news-grid {
+	.grid-3 {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: clamp(1rem, 2vw, 1.6rem);
-		margin-top: clamp(1rem, 2vw, 1.6rem);
+		gap: clamp(1rem, 2vw, 1.5rem);
 	}
 
-	/* Games */
-	.game-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-bottom: 1rem;
-	}
-
-	.game-hero {
-		display: grid;
-		grid-template-columns: 1.25fr 1fr;
-		background: var(--bg-card);
-		border: 1px solid var(--line);
-		overflow: hidden;
-		transition: border-color 0.25s ease;
-	}
-
-	.game-hero:hover {
-		border-color: var(--line-strong);
-	}
-
-	.game-hero-art {
-		min-height: 380px;
-		overflow: hidden;
-	}
-
-	.game-hero:hover :global(.art img) {
-		transform: scale(1.04);
-	}
-
-	.game-hero-body {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: flex-start;
-		gap: 0.8rem;
-		padding: clamp(1.6rem, 4vw, 3.4rem);
-	}
-
-	.game-hero h3 {
-		font-size: clamp(2.6rem, 5vw, 4.6rem);
-		line-height: 0.88;
-	}
-
-	.tagline {
-		font-family: var(--display);
-		font-weight: 600;
-		font-size: clamp(1.2rem, 2vw, 1.6rem);
-		letter-spacing: 0.03em;
-		text-transform: uppercase;
-		color: var(--accent);
-	}
-
-	.desc {
-		color: var(--muted);
-		font-size: 0.98rem;
-		line-height: 1.7;
-		margin-bottom: 0.6rem;
-	}
-
-	.games-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: clamp(1rem, 2vw, 1.6rem);
-		margin-top: clamp(1rem, 2vw, 1.6rem);
+	.news-grid {
+		margin-top: clamp(1rem, 2vw, 1.5rem);
 	}
 
 	.game-card {
 		display: flex;
 		flex-direction: column;
-		background: var(--bg-card);
-		border: 1px solid var(--line);
-		overflow: hidden;
 		transition:
 			border-color 0.25s ease,
 			transform 0.25s ease;
 	}
 
 	.game-card:hover {
-		border-color: var(--line-strong);
+		border-color: rgba(255, 255, 255, 0.3);
 		transform: translateY(-4px);
 	}
 
-	.game-card-art {
+	.game-art {
+		position: relative;
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
 	}
 
 	.game-card:hover :global(.art img) {
-		transform: scale(1.04);
+		transform: scale(1.05);
 	}
 
-	.game-card-body {
+	.game-status {
+		position: absolute;
+		top: 0.9rem;
+		left: 0.9rem;
+	}
+
+	.game-body {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 0.7rem;
-		padding: clamp(1.3rem, 2.5vw, 2rem);
+		gap: 0.65rem;
+		padding: clamp(1.2rem, 2.2vw, 1.7rem);
 		flex: 1;
 	}
 
-	.game-card h3 {
-		font-size: clamp(1.9rem, 3vw, 2.6rem);
+	.game-body h3 {
+		font-size: clamp(1.9rem, 3vw, 2.5rem);
 	}
 
-	.game-card p {
+	.game-body p {
 		color: var(--muted);
-		font-size: 0.95rem;
+		font-size: 0.94rem;
 		line-height: 1.65;
 	}
 
-	.game-card .section-link {
+	.more {
 		margin-top: auto;
 		padding-top: 0.5rem;
-		border-bottom: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-weight: 600;
+		font-size: 0.9rem;
 		color: var(--accent);
+	}
+
+	.game-card:hover .more :global(svg) {
+		transform: translateX(3px);
+	}
+
+	.more :global(svg) {
+		transition: transform 0.2s ease;
+	}
+
+	/* Features */
+	.feature-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: clamp(1rem, 2vw, 1.5rem);
+	}
+
+	.feature {
+		padding: clamp(1.5rem, 3vw, 2.4rem);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--bg-card);
+	}
+
+	.feature-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 46px;
+		height: 46px;
+		border-radius: 10px;
+		background: var(--accent-soft);
+		color: var(--accent);
+		margin-bottom: 1.1rem;
+	}
+
+	.feature h3 {
+		font-size: clamp(1.7rem, 2.6vw, 2.1rem);
+		margin-bottom: 0.7rem;
+	}
+
+	.feature p {
+		color: var(--muted);
+		font-size: 0.98rem;
+		line-height: 1.7;
+		max-width: 52ch;
+	}
+
+	/* Steps */
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(1rem, 2vw, 1.5rem);
+	}
+
+	.step {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: clamp(1.5rem, 3vw, 2.2rem);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--bg-card);
+	}
+
+	.step-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 42px;
+		height: 42px;
+		border-radius: 50%;
+		border: 1px solid var(--line-strong);
+		color: var(--text);
+		margin-bottom: 1.3rem;
+	}
+
+	.step-label {
+		font-weight: 600;
+		font-size: 0.76rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+
+	.step h3 {
+		font-size: clamp(1.6rem, 2.4vw, 2rem);
+		margin: 0.45rem 0 0.65rem;
+	}
+
+	.step p {
+		color: var(--muted);
+		font-size: 0.96rem;
+		line-height: 1.65;
 	}
 
 	/* Studio */
@@ -398,19 +401,15 @@
 	}
 
 	.studio-copy {
-		margin-top: 1.4rem;
+		margin-top: 1.2rem;
 		color: var(--muted);
 		font-size: 1.02rem;
 		line-height: 1.75;
 		max-width: 560px;
 	}
 
-	.studio-copy + .studio-copy {
-		margin-top: 1rem;
-	}
-
-	.studio .btn {
-		margin-top: 2rem;
+	.studio-grid .btn {
+		margin-top: 1.8rem;
 	}
 
 	.team-cards {
@@ -420,8 +419,6 @@
 
 	.team-card {
 		padding: clamp(1.5rem, 3vw, 2.2rem);
-		border: 1px solid var(--line);
-		background: var(--bg-card);
 	}
 
 	.team-card.accent {
@@ -432,36 +429,56 @@
 	}
 
 	.team-role {
-		font-family: var(--display);
-		font-weight: 700;
-		font-size: 0.85rem;
-		letter-spacing: 0.22em;
+		font-weight: 600;
+		font-size: 0.76rem;
+		letter-spacing: 0.16em;
 		text-transform: uppercase;
 		color: var(--accent);
 	}
 
 	.team-card h3 {
-		font-size: clamp(1.8rem, 3vw, 2.4rem);
-		margin: 0.5rem 0 0.6rem;
+		font-size: clamp(1.8rem, 3vw, 2.3rem);
+		margin: 0.45rem 0 0.55rem;
 	}
 
 	.team-card p {
 		color: var(--muted);
-		font-size: 0.95rem;
+		font-size: 0.96rem;
+		line-height: 1.65;
+	}
+
+	/* CTA band */
+	.cta-band {
+		padding: clamp(48px, 6vw, 80px) 0;
+		background:
+			radial-gradient(ellipse 60% 100% at 15% 50%, rgba(255, 91, 31, 0.18), transparent 65%),
+			#0e0e12;
+		border-top: 1px solid var(--line);
+	}
+
+	.cta-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem 3rem;
+		flex-wrap: wrap;
+	}
+
+	.cta-inner h2 {
+		margin-top: 0.5rem;
+		font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+	}
+
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
 	}
 
 	@media (max-width: 960px) {
-		.news-grid {
+		.grid-3,
+		.steps {
 			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.game-hero {
-			grid-template-columns: 1fr;
-		}
-
-		.game-hero-art {
-			min-height: 0;
-			aspect-ratio: 16 / 9;
 		}
 
 		.studio-grid {
@@ -470,13 +487,10 @@
 	}
 
 	@media (max-width: 640px) {
-		.news-grid,
-		.games-grid {
+		.grid-3,
+		.feature-grid,
+		.steps {
 			grid-template-columns: 1fr;
-		}
-
-		.hero {
-			min-height: 88vh;
 		}
 	}
 </style>
