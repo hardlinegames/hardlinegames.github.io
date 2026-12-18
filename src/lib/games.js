@@ -1,6 +1,8 @@
 export const games = [
 	{
 		slug: 'donote',
+		repo: 'hardlinegames/donote',
+		download: '/download/',
 		title: 'Donote',
 		studio: 'Hardline Central',
 		status: 'Out now',

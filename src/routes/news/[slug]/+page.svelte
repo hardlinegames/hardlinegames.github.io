@@ -1,6 +1,7 @@
 <script>
 	import NewsCard from '$lib/components/NewsCard.svelte';
 	import { formatDate } from '$lib/news.js';
+	import { ArrowLeft, ArrowRight } from '@lucide/svelte';
 
 	let { data } = $props();
 
@@ -15,7 +16,7 @@
 <article>
 	<header class="article-head">
 		<div class="container">
-			<a class="back" href="/news/"><span aria-hidden="true">←</span> All news</a>
+			<a class="back" href="/news/"><ArrowLeft size={16} /> All news</a>
 			<div class="meta">
 				<span class="chip">{post.category}</span>
 				<time datetime={post.date}>{formatDate(post.date)}</time>
@@ -46,14 +47,14 @@
 </article>
 
 {#if data.more.length}
-	<section class="section more">
+	<section class="section section-soft">
 		<div class="container">
 			<div class="section-head">
 				<div>
 					<span class="eyebrow">Keep reading</span>
 					<h2 class="section-title">More news</h2>
 				</div>
-				<a class="section-link" href="/news/">All news <span aria-hidden="true">→</span></a>
+				<a class="section-link" href="/news/">View all news <ArrowRight size={17} /></a>
 			</div>
 			<div class="grid">
 				{#each data.more as item}
@@ -68,20 +69,17 @@
 	.article-head {
 		padding: calc(var(--nav-h) + clamp(3rem, 7vw, 5.5rem)) 0 clamp(2rem, 4vw, 3rem);
 		background:
-			radial-gradient(circle at 88% 0%, rgba(255, 91, 31, 0.14), transparent 45%),
+			radial-gradient(ellipse 70% 80% at 85% 0%, rgba(255, 91, 31, 0.12), transparent 60%),
 			var(--bg);
 	}
 
 	.back {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
-		font-family: var(--display);
-		font-weight: 700;
-		font-size: 0.95rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--muted);
+		gap: 0.45rem;
+		font-weight: 500;
+		font-size: 0.92rem;
+		color: var(--text-2);
 		margin-bottom: 2rem;
 		transition: color 0.2s ease;
 	}
@@ -95,24 +93,24 @@
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 0.6rem;
-		font-size: 0.82rem;
+		font-size: 0.8rem;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--muted);
 	}
 
 	h1 {
-		font-size: clamp(2.6rem, 7vw, 6rem);
-		line-height: 0.88;
-		margin: 1.2rem 0 1.2rem;
+		font-size: clamp(2.6rem, 6.5vw, 5.6rem);
+		line-height: 0.92;
+		margin: 1.2rem 0 1.1rem;
 		max-width: 1000px;
 	}
 
 	.excerpt {
-		max-width: 680px;
-		font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-		line-height: 1.6;
-		color: #d6d3cc;
+		max-width: 66ch;
+		font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+		line-height: 1.65;
+		color: var(--text-2);
 	}
 
 	.hero-image {
@@ -123,7 +121,7 @@
 		width: 100%;
 		max-height: 620px;
 		object-fit: cover;
-		border: 1px solid var(--line);
+		border-radius: var(--radius);
 	}
 
 	.article-body {
@@ -132,26 +130,23 @@
 	}
 
 	.prose {
-		max-width: 760px;
+		max-width: 68ch;
 	}
 
 	.byline {
 		margin-top: 3rem;
 		padding-top: 1.5rem;
 		border-top: 1px solid var(--line);
-		max-width: 760px;
-		font-family: var(--display);
-		font-weight: 600;
-		font-size: 0.95rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+		max-width: 68ch;
+		font-weight: 500;
+		font-size: 0.9rem;
 		color: var(--muted);
 	}
 
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: clamp(1rem, 2vw, 1.6rem);
+		gap: clamp(1rem, 2vw, 1.5rem);
 	}
 
 	@media (max-width: 960px) {
