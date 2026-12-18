@@ -1,14 +1,17 @@
 <script>
 	import { page } from '$app/state';
 	import Logo from './Logo.svelte';
+	import { ArrowUpRight, Download, Menu, X } from '@lucide/svelte';
 
 	let open = $state(false);
 	let scrolled = $state(false);
 
 	const links = [
-		{ href: '/news/', label: 'News' },
 		{ href: '/games/', label: 'Games' },
-		{ href: '/studio/', label: 'Studio' }
+		{ href: '/news/', label: 'News' },
+		{ href: '/download/', label: 'Download' },
+		{ href: '/studio/', label: 'Studio' },
+		{ href: '/support/', label: 'Support' }
 	];
 
 	function isActive(href) {
@@ -46,18 +49,26 @@
 				href="https://github.com/hardlinegames"
 				target="_blank"
 				rel="noopener noreferrer"
+				aria-label="Hardline Games on GitHub"
 			>
-				GitHub <span aria-hidden="true">↗</span>
+				<ArrowUpRight size={17} />
+			</a>
+			<a class="btn btn-primary nav-download" href="/download/">
+				<Download size={16} />
+				Download
 			</a>
 			<button
 				class="burger"
 				type="button"
-				aria-label="Toggle menu"
+				aria-label={open ? 'Close menu' : 'Open menu'}
 				aria-expanded={open}
 				onclick={() => (open = !open)}
 			>
-				<span></span>
-				<span></span>
+				{#if open}
+					<X size={22} />
+				{:else}
+					<Menu size={22} />
+				{/if}
 			</button>
 		</div>
 	</div>
@@ -67,8 +78,17 @@
 			{#each links as link}
 				<a href={link.href} class:active={isActive(link.href)}>{link.label}</a>
 			{/each}
-			<a href="https://github.com/hardlinegames" target="_blank" rel="noopener noreferrer">
-				GitHub <span aria-hidden="true">↗</span>
+			<a class="btn btn-primary mobile-cta" href="/download/">
+				<Download size={17} />
+				Download Donote
+			</a>
+			<a
+				class="mobile-gh"
+				href="https://github.com/hardlinegames"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Hardline Games on GitHub <ArrowUpRight size={16} />
 			</a>
 		</nav>
 	{/if}
@@ -79,8 +99,8 @@
 		position: fixed;
 		inset: 0 0 auto 0;
 		z-index: 50;
-		height: var(--nav-h);
-		background: linear-gradient(180deg, rgba(8, 9, 11, 0.7), rgba(8, 9, 11, 0));
+		min-height: var(--nav-h);
+		background: linear-gradient(180deg, rgba(11, 11, 14, 0.78), rgba(11, 11, 14, 0.25));
 		transition:
 			background 0.25s ease,
 			border-color 0.25s ease;
@@ -89,7 +109,7 @@
 
 	.nav.scrolled,
 	.nav.open {
-		background: rgba(8, 9, 11, 0.9);
+		background: rgba(11, 11, 14, 0.92);
 		backdrop-filter: blur(14px);
 		border-bottom-color: var(--line);
 	}
@@ -99,7 +119,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 2rem;
+		gap: 1.5rem;
 	}
 
 	.brand {
@@ -110,20 +130,17 @@
 	.links {
 		display: flex;
 		align-items: center;
-		gap: clamp(1.4rem, 3vw, 2.8rem);
+		gap: clamp(1.1rem, 2.4vw, 2.2rem);
 		margin-left: auto;
 	}
 
-	.links a,
-	.github {
-		font-family: var(--display);
-		font-weight: 700;
-		font-size: 1.05rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--muted);
+	.links a {
+		font-family: var(--body);
+		font-weight: 500;
+		font-size: 0.95rem;
+		color: var(--text-2);
 		position: relative;
-		padding: 0.4rem 0;
+		padding: 0.45rem 0;
 		transition: color 0.2s ease;
 	}
 
@@ -141,7 +158,6 @@
 	}
 
 	.links a:hover,
-	.github:hover,
 	.links a.active {
 		color: var(--text);
 	}
@@ -154,76 +170,89 @@
 	.actions {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: 0.6rem;
 	}
 
 	.github {
-		padding: 0.55rem 0.95rem;
-		border: 1px solid var(--line-strong);
-		color: var(--text);
-		font-size: 0.9rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		border-radius: var(--radius-sm);
+		color: var(--text-2);
+		border: 1px solid var(--line);
+		transition:
+			color 0.2s ease,
+			border-color 0.2s ease;
 	}
 
 	.github:hover {
-		border-color: var(--accent);
-		color: var(--accent);
+		color: var(--text);
+		border-color: var(--line-strong);
+	}
+
+	.nav-download {
+		padding: 0.6rem 1.05rem;
+		font-size: 0.9rem;
 	}
 
 	.burger {
 		display: none;
-		width: 42px;
-		height: 42px;
+		width: 40px;
+		height: 40px;
 		padding: 0;
 		background: transparent;
 		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-sm);
 		cursor: pointer;
 		align-items: center;
 		justify-content: center;
-		flex-direction: column;
-		gap: 6px;
-	}
-
-	.burger span {
-		display: block;
-		width: 18px;
-		height: 2px;
-		background: var(--text);
-		transition: transform 0.2s ease;
-	}
-
-	.open .burger span:first-child {
-		transform: translateY(4px) rotate(45deg);
-	}
-
-	.open .burger span:last-child {
-		transform: translateY(-4px) rotate(-45deg);
 	}
 
 	.mobile {
 		display: none;
 		flex-direction: column;
-		padding: 0.5rem var(--pad) 1.5rem;
-		background: rgba(8, 9, 11, 0.97);
+		gap: 0.2rem;
+		padding: 0.6rem var(--pad) 1.5rem;
+		background: rgba(11, 11, 14, 0.98);
 		border-bottom: 1px solid var(--line);
 	}
 
-	.mobile a {
+	.mobile > a:not(.btn) {
 		font-family: var(--display);
 		font-weight: 700;
-		font-size: 1.6rem;
-		letter-spacing: 0.08em;
+		font-size: 1.5rem;
+		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		padding: 0.7rem 0;
+		padding: 0.65rem 0;
 		border-bottom: 1px solid var(--line);
 		color: var(--muted);
 	}
 
-	.mobile a.active,
-	.mobile a:hover {
+	.mobile > a.active,
+	.mobile > a:hover {
 		color: var(--text);
 	}
 
-	@media (max-width: 860px) {
+	.mobile .mobile-cta {
+		margin-top: 1.1rem;
+	}
+
+	.mobile .mobile-gh {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: 0.9rem;
+		border-bottom: 0;
+		font-family: var(--body);
+		font-weight: 500;
+		font-size: 0.92rem;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	@media (max-width: 900px) {
 		.links {
 			display: none;
 		}
@@ -237,6 +266,12 @@
 		}
 
 		.github {
+			display: none;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.nav-download {
 			display: none;
 		}
 	}
