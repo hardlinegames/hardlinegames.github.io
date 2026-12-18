@@ -15,7 +15,7 @@ export const games = [
 		],
 		image: '/images/games/donote-aurora.webp',
 		imageAlt: 'Aurora over a mountain valley, a sample image from Donote',
-		logo: '/images/games/donote-icon.webp',
+		logo: '',
 		accent: '#c6f24e',
 		facts: [
 			{ label: 'Platform', value: 'macOS · Apple Silicon & Intel' },
