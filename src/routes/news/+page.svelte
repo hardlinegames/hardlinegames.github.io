@@ -1,18 +1,31 @@
 <script>
 	import NewsCard from '$lib/components/NewsCard.svelte';
+	import FilterBar from '$lib/components/FilterBar.svelte';
 
 	let { data } = $props();
 
-	const featured = $derived(data.posts[0]);
-	const rest = $derived(data.posts.slice(1));
+	let category = $state('all');
+
+	const categories = $derived([
+		{ id: 'all', label: 'All', count: data.posts.length },
+		...Array.from(new Set(data.posts.map((post) => post.category))).map((cat) => ({
+			id: cat,
+			label: cat,
+			count: data.posts.filter((post) => post.category === cat).length
+		}))
+	]);
+
+	const visible = $derived(
+		category === 'all' ? data.posts : data.posts.filter((post) => post.category === category)
+	);
+
+	const featured = $derived(category === 'all' ? visible[0] : null);
+	const rest = $derived(featured ? visible.slice(1) : visible);
 </script>
 
 <svelte:head>
 	<title>News — Hardline Games</title>
-	<meta
-		name="description"
-		content="News from Hardline Games: releases, announcements and campaigns."
-	/>
+	<meta name="description" content="News from Hardline Games: releases, announcements and campaigns." />
 </svelte:head>
 
 <section class="page-head">
@@ -25,6 +38,10 @@
 
 <section class="section">
 	<div class="container">
+		<div class="bar">
+			<FilterBar options={categories} bind:value={category} label="Filter news by category" />
+		</div>
+
 		{#if featured}
 			<NewsCard post={featured} featured />
 		{/if}
@@ -36,35 +53,28 @@
 				{/each}
 			</div>
 		{/if}
+
+		{#if !visible.length}
+			<p class="empty">No posts in this category yet.</p>
+		{/if}
 	</div>
 </section>
 
 <style>
-	.page-head {
-		padding: calc(var(--nav-h) + clamp(3.5rem, 8vw, 6rem)) 0 clamp(2rem, 4vw, 3rem);
-		border-bottom: 1px solid var(--line);
-		background:
-			radial-gradient(circle at 85% 0%, rgba(255, 91, 31, 0.16), transparent 45%),
-			var(--bg);
-	}
-
-	h1 {
-		font-size: clamp(3.4rem, 9vw, 7.5rem);
-		line-height: 0.86;
-		margin: 0.8rem 0 1rem;
-	}
-
-	.page-head p {
-		color: var(--muted);
-		max-width: 560px;
-		font-size: 1.05rem;
+	.bar {
+		margin-bottom: clamp(1.2rem, 2.4vw, 1.8rem);
 	}
 
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: clamp(1rem, 2vw, 1.6rem);
-		margin-top: clamp(1rem, 2vw, 1.6rem);
+		gap: clamp(1rem, 2vw, 1.5rem);
+		margin-top: clamp(1rem, 2vw, 1.5rem);
+	}
+
+	.empty {
+		color: var(--muted);
+		padding: 2rem 0;
 	}
 
 	@media (max-width: 960px) {
