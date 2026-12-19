@@ -14,15 +14,19 @@ We are a game development publisher. We publish games, and we also build them ou
 
 ## How we are set up
 
-**Hardline Games** is the publisher. It handles releases, campaigns, the website and the public voice of our games.
+**Hardline Games** (formerly *frokyte*) is the publisher. It handles releases, campaigns, the website and the public voice of our games.
 
 **Hardline Central** (formerly *intensedgames*) is our development team. It builds the games that Hardline Games publishes, like [Donote](/games/donote/).
+
+## Our History
+
+Frokyte and intensedgames have been two seperate teams developing games, but they have been lead by the same people. So, both of these teams wanted to unite, and thats how Hardline evolved - Frokyte was now Hardline Games, the Publisher, and intensedgames Hardline Central, the Developer.
 
 ## What we make
 
 - **Tools for game developers** — Donote, our offline idea workspace for macOS.
-- **Games** — Cosmic Outlaws is in development.
-- **Campaigns** — Outlaws: Seized, a viral campaign for real-world QR codes.
+- **Games** — Games are in development.
+- **Campaigns** — This is a secret.
 
 ## Follow us
 
